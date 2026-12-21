@@ -67,7 +67,7 @@ RUN apt-get install -y --no-install-recommends wget ca-certificates \
 FROM workerhost-base AS dotnet-dump-installer
 
 ARG INSTALL_DOTNET_DUMP=Y
-ARG DOTNET_DUMP_VERSION=9.0.661903
+ARG DOTNET_DUMP_VERSION=10.0.750501
 
 COPY NuGet.Config /tmp/NuGet.Config
 RUN mkdir -p /out/tools \

@@ -149,7 +149,7 @@ A credentials profile is a method for storing data source credentials to log in 
       <password>my_password</password>
     </entry>
     ```
-4. Using _extraVolumeMounts_, mount the file to the location `/secrets/credentials` (overriding using the service configuration).
+4. Using _extraVolumeMounts_, mount the file in the directory `/opt/spotfire/nodemanager/nm/secrets/credentials-profiles`. This is the default value of the `DataAdapterCredentialsFilesDirectory` setting in `Spotfire.Dxp.Worker.Host.dll.config`, so you do not have to change it.
 5. See the [configuration section](#configuring) to upgrade the deployment.
 
 For more information, see [Credentials profiles for connectors](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/credentials_profiles.html).

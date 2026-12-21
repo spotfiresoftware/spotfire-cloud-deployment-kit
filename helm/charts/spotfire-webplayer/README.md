@@ -1,6 +1,6 @@
 # spotfire-webplayer
 
-![Version: 6.0.1](https://img.shields.io/badge/Version-6.0.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 15.1.0-HF-001](https://img.shields.io/badge/AppVersion-15.1.0--HF--001-informational?style=flat-square)
+![Version: 7.0.0](https://img.shields.io/badge/Version-7.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 15.2.0](https://img.shields.io/badge/AppVersion-15.2.0-informational?style=flat-square)
 
 A Helm chart for Spotfire Web Player.
 
@@ -12,7 +12,7 @@ Kubernetes: `>=1.24.0-0`
 
 | Repository | Name | Version |
 |------------|------|---------|
-| file://../spotfire-common | spotfire-common | 6.0.1 |
+| file://../spotfire-common | spotfire-common | 7.0.0 |
 
 ## Overview
 
@@ -149,7 +149,7 @@ A credentials profile is a method for storing data source credentials to log in 
       <password>my_password</password>
     </entry>
     ```
-4. Using _extraVolumeMounts_, mount the file to the location `/secrets/credentials` (overriding using the service configuration).
+4. Using _extraVolumeMounts_, mount the file in the directory `/opt/spotfire/nodemanager/nm/secrets/credentials-profiles`. This is the default value of the `DataAdapterCredentialsFilesDirectory` setting in `Spotfire.Dxp.Worker.Host.dll.config`, so you do not have to change it.
 5. See the [configuration section](#configuring) to upgrade the deployment.
 
 For more information, see [Credentials profiles for connectors](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/credentials_profiles.html).
@@ -314,6 +314,7 @@ Please review the [release notes](https://github.com/spotfiresoftware/spotfire-c
 | config."Spotfire.Dxp.Worker.Core.config" | string | `""` | A custom [Spotfire.Dxp.Worker.Core.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.core.config_file.html). |
 | config."Spotfire.Dxp.Worker.Host.dll.config" | string | `""` | A custom Spotfire.Dxp.Worker.Host.dll.config. See [Spotfire.Dxp.Worker.Host.exe.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.host.exe.config_file.html). |
 | config."Spotfire.Dxp.Worker.Web.config" | string | `""` | A custom [Spotfire.Dxp.Worker.Web.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.web.config_file.html). |
+| deploymentAnnotations | object | `{}` | Annotations to apply on the Deployment resource. |
 | extraContainers | list | `[]` | Additional sidecar containers to add to the service pod. |
 | extraEnvVars | list | `[]` | Additional environment variables. |
 | extraEnvVarsCM | string | `""` | The name of the ConfigMap containing additional environment variables. |
@@ -332,7 +333,7 @@ Please review the [release notes](https://github.com/spotfiresoftware/spotfire-c
 | image.pullSecrets | list | `[]` | Image pull secrets. |
 | image.registry | string | `nil` | The image registry for spotfire-server. Overrides global.spotfire.image.registry value. |
 | image.repository | string | `"spotfire/spotfire-webplayer"` | The spotfire-server image repository. |
-| image.tag | string | `"15.1.0-HF-001-v8.0.1"` | The container image tag to use. |
+| image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | kedaAutoscaling | object | Default values for KEDA autoscaling, see values.yaml. | KEDA autoscaling configuration. See https://keda.sh/docs/latest/concepts/scaling-deployments for more details. |
 | kedaAutoscaling.cooldownPeriod | int | `300` | The period to wait after the last trigger reported active before scaling the resource back to 0. |
 | kedaAutoscaling.maxReplicas | int | `4` | This setting is passed to the HPA definition that KEDA creates for a given resource and holds the maximum number of replicas of the target resource. |
@@ -364,7 +365,7 @@ Please review the [release notes](https://github.com/spotfiresoftware/spotfire-c
 | podDeletionCost.image.pullSecrets | list | `[]` | Image pull secrets for the podDeletionCost. |
 | podDeletionCost.image.registry | string | `nil` | Image registry for the podDeletionCost. |
 | podDeletionCost.image.repository | string | `"spotfire/spotfire-config"` | Image repository for the podDeletionCost. |
-| podDeletionCost.image.tag | string | `"15.1.0-v8.0.1"` | Image tag for the podDeletionCost. |
+| podDeletionCost.image.tag | string | `"15.2.0-v9.0.0"` | Image tag for the podDeletionCost. |
 | podDeletionCost.minAbsDelta | string | `"5"` | Minimum numeric change to trigger a patch. |
 | podDeletionCost.nodeSelector | object | `{}` | Node selector for the podDeletionCost. |
 | podDeletionCost.podAnnotations | object | `{}` | Pod annotations for the podDeletionCost deployment. |

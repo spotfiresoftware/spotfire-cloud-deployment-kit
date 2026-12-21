@@ -4,6 +4,10 @@ metadata:
   name: {{ include "spotfire-common.spotfire-service.fullname" . }}
   labels:
     {{- include "spotfire-common.spotfire-service.labels" (merge . (dict "componentName" "automationservices")) | nindent 4 }}
+  {{- with .Values.deploymentAnnotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   # https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#migrating-deployments-and-statefulsets-to-horizontal-autoscaling
   {{- if not .Values.kedaAutoscaling.enabled }}

@@ -4,6 +4,10 @@ metadata:
   name: {{ include "spotfire-server.fullname" . }}
   labels:
     {{- include "spotfire-server.labels" . | nindent 4 }}
+  {{- with .Values.deploymentAnnotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   {{- if not .Values.kedaAutoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}

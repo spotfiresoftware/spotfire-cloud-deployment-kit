@@ -4,6 +4,10 @@ metadata:
   name: {{ include "spotfire-common.spotfire-service.fullname" . }}
   labels:
     {{- include "spotfire-common.spotfire-service.labels" (merge . (dict "componentName" "rservice")) | nindent 4 }}
+  {{- with .Values.deploymentAnnotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   {{- if not .Values.kedaAutoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}

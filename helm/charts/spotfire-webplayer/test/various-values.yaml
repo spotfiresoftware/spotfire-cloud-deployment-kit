@@ -66,6 +66,8 @@ livenessProbe:
   periodSeconds: 3
 nameOverride: nameoverride
 nodeSelector: {}
+deploymentAnnotations:
+  argocd.argoproj.io/sync-wave: "2"
 podAnnotations:
   prometheus.io/path: /spotfire/metrics
   prometheus.io/port: "9080"

@@ -14,3 +14,4 @@ log-forwarder:
           Index           spotfire
           Include_Tag_Key On
           Tag_Key         log.type
+          Suppress_Type_Name On

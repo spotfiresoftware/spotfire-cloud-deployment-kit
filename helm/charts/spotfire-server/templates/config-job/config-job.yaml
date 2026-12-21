@@ -5,7 +5,10 @@ metadata:
   labels:
     app.kubernetes.io/component: configurator
     {{- include "spotfire-server.labels" . | nindent 4 }}
+  {{- with .Values.configJob.annotations }}
   annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   ttlSecondsAfterFinished: {{ .Values.configJob.ttlSecondsAfterFinished }}
   template:

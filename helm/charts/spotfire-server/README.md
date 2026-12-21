@@ -1,6 +1,6 @@
 # spotfire-server
 
-![Version: 6.0.1](https://img.shields.io/badge/Version-6.0.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 15.1.0](https://img.shields.io/badge/AppVersion-15.1.0-informational?style=flat-square)
+![Version: 7.0.0](https://img.shields.io/badge/Version-7.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 15.2.0](https://img.shields.io/badge/AppVersion-15.2.0-informational?style=flat-square)
 
 Deploy Spotfire® Server on Kubernetes using Helm. This chart handles database schema setup, autoscaling, persistent storage, ingress routing, and configuration out of the box.
 
@@ -16,9 +16,9 @@ Kubernetes: `>=1.24.0-0`
 
 | Repository | Name | Version |
 |------------|------|---------|
-| file://../spotfire-common | spotfire-common | 6.0.1 |
+| file://../spotfire-common | spotfire-common | 7.0.0 |
 | https://fluent.github.io/helm-charts | log-forwarder(fluent-bit) | 0.58.* |
-| https://haproxytech.github.io/helm-charts | haproxy | 1.27.* |
+| https://haproxytech.github.io/helm-charts | haproxy | 1.30.* |
 
 ## Overview
 
@@ -767,13 +767,13 @@ For more details, see for example:
 | cliPod.extraEnvVarsCM | string | `""` |  |
 | cliPod.extraEnvVarsSecret | string | `""` |  |
 | cliPod.extraInitContainers | list | `[]` | Additional init containers to add to cli pod. More info: `kubectl explain deployment.spec.template.spec.initContainers` |
-| cliPod.extraVolumeMounts | list | `[]` | Extra volumeMounts for the configJob Job. More info: `kubectl explain deployment.spec.template.spec.containers.volumeMounts` |
-| cliPod.extraVolumes | list | `[]` | Extra volumes for the configJob Job. More info: `kubectl explain deployment.spec.template.spec.volumes` |
+| cliPod.extraVolumeMounts | list | `[]` | Extra volumeMounts for the cli pod. More info: `kubectl explain deployment.spec.template.spec.containers.volumeMounts` |
+| cliPod.extraVolumes | list | `[]` | Extra volumes for the cli pod. More info: `kubectl explain deployment.spec.template.spec.volumes` |
 | cliPod.image.pullPolicy | string | `nil` | The spotfireConfig image pull policy. Overrides global.spotfire.image.pullPolicy. |
 | cliPod.image.pullSecrets | list | `[]` |  |
 | cliPod.image.registry | string | `nil` | The image registry for spotfireConfig. Overrides global.spotfire.image.registry value. |
 | cliPod.image.repository | string | `"spotfire/spotfire-config"` | The spotfireConfig image repository. |
-| cliPod.image.tag | string | `"15.1.0-v8.0.1"` | The spotfireConfig container image tag to use. |
+| cliPod.image.tag | string | `"15.2.0-v9.0.0"` | The spotfireConfig container image tag to use. |
 | cliPod.logLevel | string | `""` | Set to TRACE to increase log level. Defaults to DEBUG if unset. |
 | cliPod.nodeSelector | object | `{}` |  |
 | cliPod.podAnnotations | object | `{}` | Podannotations for cliPod |
@@ -783,6 +783,7 @@ For more details, see for example:
 | cliPod.tolerations | list | `[]` |  |
 | cliPod.topologySpreadConstraints | list | `[]` |  |
 | configJob.affinity | object | `{}` |  |
+| configJob.annotations | object | `{}` | Annotations for the config Job resource. |
 | configJob.extraEnvVars | list | `[]` | Additional environment variables for the configuration job.  - name: NAME    value: value |
 | configJob.extraEnvVarsCM | string | `""` |  |
 | configJob.extraEnvVarsSecret | string | `""` |  |
@@ -793,7 +794,7 @@ For more details, see for example:
 | configJob.image.pullSecrets | list | `[]` |  |
 | configJob.image.registry | string | `nil` | The image registry for spotfireConfig. Overrides `global.spotfire.image.registry` value. |
 | configJob.image.repository | string | `"spotfire/spotfire-config"` | The spotfireConfig image repository. |
-| configJob.image.tag | string | `"15.1.0-v8.0.1"` | The spotfireConfig container image tag to use. |
+| configJob.image.tag | string | `"15.2.0-v9.0.0"` | The spotfireConfig container image tag to use. |
 | configJob.logLevel | string | `""` | Set verbosity for debugging config-job execution. Empty (default): Standard output with DEBUG logging from the configuration tool. `DEBUG`: Shows raw bash script lines + DEBUG-level configuration tool logging. `TRACE`: Shows raw bash script lines + TRACE-level configuration tool logging. |
 | configJob.nodeSelector | object | `{}` |  |
 | configJob.podAnnotations | object | `{}` | Podannotations for configJob |
@@ -829,7 +830,7 @@ For more details, see for example:
 | configuration.deployment.defaultDeployment.image.pullSecrets | list | `[]` |  |
 | configuration.deployment.defaultDeployment.image.registry | string | `nil` | The image registry for spotfire-deployment. Overrides `global.spotfire.image.registry` value. |
 | configuration.deployment.defaultDeployment.image.repository | string | `"spotfire/spotfire-deployment"` | The spotfire-deployment image repository. |
-| configuration.deployment.defaultDeployment.image.tag | string | `"15.1.0-HF-001-v8.0.1"` | The container image tag to use. |
+| configuration.deployment.defaultDeployment.image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | configuration.deployment.defaultDeployment.resources | object | `{}` | The resources setting for defaultDeployment. |
 | configuration.deployment.enabled | bool | `true` | When enabled spotfire deployment areas will be created by the configuration job. See also `volumes.deployment`. |
 | configuration.draining | object | `{"enabled":true,"minimumSeconds":90,"publishNotReadyAddresses":true,"timeoutSeconds":180}` | Configuration of the Spotfire Server container lifecycle PreStop hook. |
@@ -867,6 +868,7 @@ For more details, see for example:
 | database.create-db.variant | string | `""` | For connecting to MS SQL or Oracle on Amazon RDS, specify `rds`, for MS SQL on Azure, specify `azure`, otherwise omit the option. |
 | database.upgrade | bool | `false` | Often new Spotfire server version requires an upgraded database. If true, the database will be upgrade to match the server version being deployed. |
 | database.upgradeOptions | string | `""` | Additional arguments to pass to the Spotfire Server upgrade tool. See [Upgrading Spotfire](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/upgrading_spotfire.html) and [Running the Spotfire Server upgrade tool silently](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/running_the_spotfire_server_upgrade_tool_silently.html) for more information. |
+| deploymentAnnotations | object | `{}` | Annotations to apply on the Deployment resource. |
 | extraContainers | list | `[]` | Additional sidecar containers to add to the Spotfire server pod. More info: `kubectl explain deployment.spec.template.spec.containers` |
 | extraEnvVars | list | `[]` | Additional environment variables that all spotfire-server pods use. |
 | extraEnvVarsCM | string | `""` |  |
@@ -882,9 +884,9 @@ For more details, see for example:
 | fluentBitSidecar.securityContext | object | `{}` | The securityContext setting for fluent-bit sidecar container. Overrides any securityContext setting on the Pod level. More info: `kubectl explain pod.spec.securityContext` |
 | haproxy.config | string | The chart creates a configuration automatically. | The haproxy configuration file template. For implementation details see templates/haproxy-config.tpl. |
 | haproxy.enabled | bool | `true` |  |
-| haproxy.image | object | `{"repository":"haproxytech/haproxy-alpine","tag":"3.2.26@sha256:f1ce627668cb2a195a55a5faa4689540edac89eaa69abb95ca843d522f2771a1"}` | overrides haproxy chart default values. See [HAProxy Helm Chart](https://github.com/haproxytech/helm-charts/tree/main/haproxy) |
+| haproxy.image | object | `{"repository":"haproxytech/haproxy-alpine","tag":"3.4.7@sha256:cb9abc8213d860b5e5e335c92449f8602dc4ce113483d34d212c3bca47a90eef"}` | overrides haproxy chart default values. See [HAProxy Helm Chart](https://github.com/haproxytech/helm-charts/tree/main/haproxy) |
 | haproxy.image.repository | string | `"haproxytech/haproxy-alpine"` | overrides the image repository. |
-| haproxy.image.tag | string | `"3.2.26@sha256:f1ce627668cb2a195a55a5faa4689540edac89eaa69abb95ca843d522f2771a1"` | overrides the image tag whose default is the haproxy chart appVersion. Include @sha256:<digest> to pin the image. |
+| haproxy.image.tag | string | `"3.4.7@sha256:cb9abc8213d860b5e5e335c92449f8602dc4ce113483d34d212c3bca47a90eef"` | overrides the image tag whose default is the haproxy chart appVersion. Include @sha256:<digest> to pin the image. |
 | haproxy.includes | object | `{}` |  |
 | haproxy.includesMountPath | string | `"/etc/haproxy/includes"` |  |
 | haproxy.kind | string | `"Deployment"` |  |
@@ -932,7 +934,7 @@ For more details, see for example:
 | image.pullSecrets | list | `[]` | spotfire-deployment image pull secrets. |
 | image.registry | string | `nil` | The image registry for spotfire-server. Overrides `global.spotfire.image.registry` value. |
 | image.repository | string | `"spotfire/spotfire-server"` | The spotfire-server image repository. |
-| image.tag | string | `"15.1.0-v8.0.1"` | The container image tag to use. |
+| image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | ingress.annotations | object | `{}` | Annotations for the ingress object. See documentation for your ingress controller for valid annotations. |
 | ingress.enabled | bool | `false` | Enables configuration of ingress to expose Spotfire Server. Requires ingress support in the Kubernetes cluster. |
 | ingress.hosts[0].host | string | `"spotfire.local"` |  |
@@ -998,7 +1000,7 @@ For more details, see for example:
 | podDeletionCost.image.pullSecrets | list | `[]` | Image pull secrets for the podDeletionCost. |
 | podDeletionCost.image.registry | string | `nil` | Image registry for the podDeletionCost. |
 | podDeletionCost.image.repository | string | `"spotfire/spotfire-config"` | Image repository for the podDeletionCost. |
-| podDeletionCost.image.tag | string | `"15.1.0-v8.0.1"` | Image tag for the podDeletionCost. |
+| podDeletionCost.image.tag | string | `"15.2.0-v9.0.0"` | Image tag for the podDeletionCost. |
 | podDeletionCost.minAbsDelta | string | `"5"` | Minimum numeric change to trigger a patch. |
 | podDeletionCost.nodeSelector | object | `{}` | Node selector for the podDeletionCost. |
 | podDeletionCost.podAnnotations | object | `{}` | Pod annotations for the podDeletionCost deployment. |

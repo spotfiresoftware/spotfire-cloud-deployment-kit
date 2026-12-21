@@ -36,8 +36,8 @@ COPY --from=extract --chown=spotfire:spotfire /tmp/spotfireserver-*.x86_64/tomca
 COPY --from=extract --chown=spotfire:spotfire /tmp/spotfireserver-*.x86_64/jdk spotfireconfigtool/jdk/
 COPY --chown=spotfire:spotfire bootstrap.sh ./
 
-ENV KUBECTL_VERSION=v1.36.3 \
-    KUBECTL_SHA256=ebbd080e7c2e275093b55915722043257eb24004363e20acb3c4d71919f88336
+ENV KUBECTL_VERSION=v1.37.2 \
+    KUBECTL_SHA256=c04487523e7aa7d1493f7808174c899db93d7a9cf57531420cd76b9bd415f8f4
 
 RUN curl --fail --location --output /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl" \
     && echo "${KUBECTL_SHA256}  /usr/local/bin/kubectl" | sha256sum --check \

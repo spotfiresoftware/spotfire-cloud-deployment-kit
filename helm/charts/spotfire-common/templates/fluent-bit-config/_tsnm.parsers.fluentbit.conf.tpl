@@ -86,7 +86,7 @@
 
     Time_Key        Timestamp
     Time_Format     %Y-%m-%dT%H:%M:%S,%L%z
-    Types           Value:integer
+    Types           Value:float
 
 [PARSER]
     Name           datafunctionservices.standardlog

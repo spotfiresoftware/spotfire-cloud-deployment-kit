@@ -1,6 +1,6 @@
 # spotfire-platform
 
-![Version: 6.0.1](https://img.shields.io/badge/Version-6.0.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 15.1-v8.0.1](https://img.shields.io/badge/AppVersion-15.1--v8.0.1-informational?style=flat-square)
+![Version: 7.0.0](https://img.shields.io/badge/Version-7.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 15.2-v9.0.0](https://img.shields.io/badge/AppVersion-15.2--v9.0.0-informational?style=flat-square)
 
 This is an umbrella chart for Spotfire, a chart that groups several Spotfire services together. It allows you to deploy, upgrade, and manage a Spotfire environment with optional Spotfire services.
 
@@ -10,12 +10,12 @@ Kubernetes: `>=1.24.0-0`
 
 | Repository | Name | Version |
 |------------|------|---------|
-| file://../spotfire-automationservices/ | spotfire-automationservices | 6.0.1 |
-| file://../spotfire-pythonservice/ | spotfire-pythonservice | 6.0.1 |
-| file://../spotfire-rservice/ | spotfire-rservice | 6.0.1 |
-| file://../spotfire-server/ | spotfire-server | 6.0.1 |
-| file://../spotfire-terrservice/ | spotfire-terrservice | 6.0.1 |
-| file://../spotfire-webplayer/ | spotfire-webplayer | 6.0.1 |
+| file://../spotfire-automationservices/ | spotfire-automationservices | 7.0.0 |
+| file://../spotfire-pythonservice/ | spotfire-pythonservice | 7.0.0 |
+| file://../spotfire-rservice/ | spotfire-rservice | 7.0.0 |
+| file://../spotfire-server/ | spotfire-server | 7.0.0 |
+| file://../spotfire-terrservice/ | spotfire-terrservice | 7.0.0 |
+| file://../spotfire-webplayer/ | spotfire-webplayer | 7.0.0 |
 | oci://registry-1.docker.io/bitnamicharts | postgresql | 16.7.* |
 
 ## Overview
@@ -305,6 +305,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-automationservices.config."Spotfire.Dxp.Worker.Core.config" | string | `""` | A custom [Spotfire.Dxp.Worker.Core.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.core.config_file.html). |
 | spotfire-automationservices.config."Spotfire.Dxp.Worker.Host.dll.config" | string | `""` | A custom Spotfire.Dxp.Worker.Host.dll.config. See [Spotfire.Dxp.Worker.Host.exe.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.host.exe.config_file.html). |
 | spotfire-automationservices.config."Spotfire.Dxp.Worker.Web.config" | string | `""` | A custom [Spotfire.Dxp.Worker.Web.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.web.config_file.html). |
+| spotfire-automationservices.deploymentAnnotations | object | `{}` | Annotations to apply on the Deployment resource. |
 | spotfire-automationservices.extraContainers | list | `[]` | Additional sidecar containers to add to the service pod. |
 | spotfire-automationservices.extraEnvVars | list | `[]` | Additional environment variables. |
 | spotfire-automationservices.extraEnvVarsCM | string | `""` | The name of the ConfigMap containing additional environment variables. |
@@ -323,7 +324,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-automationservices.image.pullSecrets | list | `[]` | Image pull secrets. |
 | spotfire-automationservices.image.registry | string | `nil` | The image registry for spotfire-server. Overrides global.spotfire.image.registry value. |
 | spotfire-automationservices.image.repository | string | `"spotfire/spotfire-automationservices"` | The spotfire-server image repository. |
-| spotfire-automationservices.image.tag | string | `"15.1.0-HF-001-v8.0.1"` | The container image tag to use. |
+| spotfire-automationservices.image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | spotfire-automationservices.kedaAutoscaling | object | `{"advanced":{},"cooldownPeriod":300,"enabled":false,"fallback":{},"maxReplicas":4,"minReplicas":0,"pollingInterval":30,"spotfireConfig":{"prometheusServerAddress":"http://prometheus-server.monitor.svc.cluster.local","spotfireServerHelmRelease":null},"threshold":8,"triggers":[]}` | KEDA autoscaling configuration. See https://keda.sh/docs/latest/concepts/scaling-deployments for more details. |
 | spotfire-automationservices.kedaAutoscaling.cooldownPeriod | int | `300` | The period to wait after the last trigger reported active before scaling the resource back to 0. |
 | spotfire-automationservices.kedaAutoscaling.maxReplicas | int | `4` | This setting is passed to the HPA definition that KEDA creates for a given resource and holds the maximum number of replicas of the target resource. |
@@ -356,7 +357,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-automationservices.podDeletionCost.image.pullSecrets | list | `[]` | Image pull secrets for the podDeletionCost. |
 | spotfire-automationservices.podDeletionCost.image.registry | string | `nil` | Image registry for the podDeletionCost. |
 | spotfire-automationservices.podDeletionCost.image.repository | string | `"spotfire/spotfire-config"` | Image repository for the podDeletionCost. |
-| spotfire-automationservices.podDeletionCost.image.tag | string | `"15.1.0-v8.0.1"` | Image tag for the podDeletionCost. |
+| spotfire-automationservices.podDeletionCost.image.tag | string | `"15.2.0-v9.0.0"` | Image tag for the podDeletionCost. |
 | spotfire-automationservices.podDeletionCost.minAbsDelta | string | `"1"` | Minimum numeric change to trigger a patch. |
 | spotfire-automationservices.podDeletionCost.nodeSelector | object | `{}` | Node selector for the podDeletionCost. |
 | spotfire-automationservices.podDeletionCost.podAnnotations | object | `{}` | Pod annotations for the podDeletionCost deployment. |
@@ -405,6 +406,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-pythonservice.acceptEUA | bool | `nil` | Accept the [Cloud Software Group, Inc. End User Agreement](https://www.cloud.com/legal/terms) by setting the value to `true`. |
 | spotfire-pythonservice.affinity | object | `{}` |  |
 | spotfire-pythonservice.configuration | object | `{}` | Add [Custom configuration properties](https://docs.tibco.com/pub/sf-pysrv/latest/doc/html/TIB_sf-pysrv_install/_shared/install/topics/custom_configuration_properties.html). Keys under configuration should be named the same as the configuration property, for example 'engine.execution.timeout'. |
+| spotfire-pythonservice.deploymentAnnotations | object | `{}` | Annotations to apply on the Deployment resource. |
 | spotfire-pythonservice.extraContainers | list | `[]` | Additional sidecar containers to add to the service pod. |
 | spotfire-pythonservice.extraEnvVars | list | `[]` | Additional environment variables. |
 | spotfire-pythonservice.extraEnvVarsCM | string | `""` | The name of the ConfigMap containing additional environment variables. |
@@ -423,7 +425,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-pythonservice.image.pullSecrets | list | `[]` | Image pull secrets. |
 | spotfire-pythonservice.image.registry | string | `nil` | The image registry for spotfire-server. Overrides global.spotfire.image.registry value. |
 | spotfire-pythonservice.image.repository | string | `"spotfire/spotfire-pythonservice"` | The spotfire-server image repository. |
-| spotfire-pythonservice.image.tag | string | `"15.1.0-v8.0.1"` | The container image tag to use. |
+| spotfire-pythonservice.image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | spotfire-pythonservice.kedaAutoscaling | object | `{"advanced":{},"cooldownPeriod":300,"enabled":false,"fallback":{},"maxReplicas":4,"minReplicas":1,"pollingInterval":30,"spotfireConfig":{"prometheusServerAddress":"http://prometheus-server.monitor.svc.cluster.local"},"threshold":null,"triggers":[]}` | KEDA autoscaling configuration. See https://keda.sh/docs/latest/concepts/scaling-deployments for more details. |
 | spotfire-pythonservice.kedaAutoscaling.cooldownPeriod | int | `300` | The period to wait after the last trigger reported active before scaling the resource back to 0. |
 | spotfire-pythonservice.kedaAutoscaling.maxReplicas | int | `4` | This setting is passed to the HPA definition that KEDA creates for a given resource and holds the maximum number of replicas of the target resource. |
@@ -454,7 +456,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-pythonservice.podDeletionCost.image.pullSecrets | list | `[]` | Image pull secrets for the podDeletionCost. |
 | spotfire-pythonservice.podDeletionCost.image.registry | string | `nil` | Image registry for the podDeletionCost. |
 | spotfire-pythonservice.podDeletionCost.image.repository | string | `"spotfire/spotfire-config"` | Image repository for the podDeletionCost. |
-| spotfire-pythonservice.podDeletionCost.image.tag | string | `"15.1.0-v8.0.1"` | Image tag for the podDeletionCost. |
+| spotfire-pythonservice.podDeletionCost.image.tag | string | `"15.2.0-v9.0.0"` | Image tag for the podDeletionCost. |
 | spotfire-pythonservice.podDeletionCost.minAbsDelta | string | `"1"` | Minimum numeric change to trigger a patch. |
 | spotfire-pythonservice.podDeletionCost.nodeSelector | object | `{}` | Node selector for the podDeletionCost. |
 | spotfire-pythonservice.podDeletionCost.podAnnotations | object | `{}` | Pod annotations for the podDeletionCost deployment. |
@@ -503,6 +505,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-rservice.acceptEUA | bool | `nil` | Accept the [Cloud Software Group, Inc. End User Agreement](https://www.cloud.com/legal/terms) by setting the value to `true`. |
 | spotfire-rservice.affinity | object | `{}` |  |
 | spotfire-rservice.configuration | object | `{}` | Add [Custom configuration properties](https://docs.tibco.com/pub/sf-rsrv/latest/doc/html/TIB_sf-rsrv_install/_shared/install/topics/custom_configuration_properties.html). Keys under configuration should be named the same as the configuration property, for example 'engine.execution.timeout'. |
+| spotfire-rservice.deploymentAnnotations | object | `{}` | Annotations to apply on the Deployment resource. |
 | spotfire-rservice.extraContainers | list | `[]` | Additional sidecar containers to add to the service pod. |
 | spotfire-rservice.extraEnvVars | list | `[]` | Additional environment variables. |
 | spotfire-rservice.extraEnvVarsCM | string | `""` | The name of the ConfigMap containing additional environment variables. |
@@ -521,7 +524,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-rservice.image.pullSecrets | list | `[]` | Image pull secrets. |
 | spotfire-rservice.image.registry | string | `nil` | The image registry for spotfire-server. Overrides the global.spotfire.image.registry value. |
 | spotfire-rservice.image.repository | string | `"spotfire/spotfire-rservice"` | The spotfire-server image repository. |
-| spotfire-rservice.image.tag | string | `"15.1.0-v8.0.1"` | The container image tag to use. |
+| spotfire-rservice.image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | spotfire-rservice.kedaAutoscaling | object | `{"advanced":{},"cooldownPeriod":300,"enabled":false,"fallback":{},"maxReplicas":4,"minReplicas":1,"pollingInterval":30,"spotfireConfig":{"prometheusServerAddress":"http://prometheus-server.monitor.svc.cluster.local"},"threshold":null,"triggers":[]}` | KEDA autoscaling configuration. See https://keda.sh/docs/latest/concepts/scaling-deployments/ for more details. |
 | spotfire-rservice.kedaAutoscaling.cooldownPeriod | int | `300` | The period to wait after the last trigger reported active before scaling the resource back to 0. |
 | spotfire-rservice.kedaAutoscaling.maxReplicas | int | `4` | This setting is passed to the HPA definition that KEDA creates for a given resource and holds the maximum number of replicas of the target resource. |
@@ -552,7 +555,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-rservice.podDeletionCost.image.pullSecrets | list | `[]` | Image pull secrets for the podDeletionCost. |
 | spotfire-rservice.podDeletionCost.image.registry | string | `nil` | Image registry for the podDeletionCost. |
 | spotfire-rservice.podDeletionCost.image.repository | string | `"spotfire/spotfire-config"` | Image repository for the podDeletionCost. |
-| spotfire-rservice.podDeletionCost.image.tag | string | `"15.1.0-v8.0.1"` | Image tag for the podDeletionCost. |
+| spotfire-rservice.podDeletionCost.image.tag | string | `"15.2.0-v9.0.0"` | Image tag for the podDeletionCost. |
 | spotfire-rservice.podDeletionCost.minAbsDelta | string | `"1"` | Minimum numeric change to trigger a patch. |
 | spotfire-rservice.podDeletionCost.nodeSelector | object | `{}` | Node selector for the podDeletionCost. |
 | spotfire-rservice.podDeletionCost.podAnnotations | object | `{}` | Pod annotations for the podDeletionCost deployment. |
@@ -606,13 +609,13 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-server.cliPod.extraEnvVarsCM | string | `""` |  |
 | spotfire-server.cliPod.extraEnvVarsSecret | string | `""` |  |
 | spotfire-server.cliPod.extraInitContainers | list | `[]` | Additional init containers to add to cli pod. More info: `kubectl explain deployment.spec.template.spec.initContainers` |
-| spotfire-server.cliPod.extraVolumeMounts | list | `[]` | Extra volumeMounts for the configJob Job. More info: `kubectl explain deployment.spec.template.spec.containers.volumeMounts` |
-| spotfire-server.cliPod.extraVolumes | list | `[]` | Extra volumes for the configJob Job. More info: `kubectl explain deployment.spec.template.spec.volumes` |
+| spotfire-server.cliPod.extraVolumeMounts | list | `[]` | Extra volumeMounts for the cli pod. More info: `kubectl explain deployment.spec.template.spec.containers.volumeMounts` |
+| spotfire-server.cliPod.extraVolumes | list | `[]` | Extra volumes for the cli pod. More info: `kubectl explain deployment.spec.template.spec.volumes` |
 | spotfire-server.cliPod.image.pullPolicy | string | `nil` | The spotfireConfig image pull policy. Overrides global.spotfire.image.pullPolicy. |
 | spotfire-server.cliPod.image.pullSecrets | list | `[]` |  |
 | spotfire-server.cliPod.image.registry | string | `nil` | The image registry for spotfireConfig. Overrides global.spotfire.image.registry value. |
 | spotfire-server.cliPod.image.repository | string | `"spotfire/spotfire-config"` | The spotfireConfig image repository. |
-| spotfire-server.cliPod.image.tag | string | `"15.1.0-v8.0.1"` | The spotfireConfig container image tag to use. |
+| spotfire-server.cliPod.image.tag | string | `"15.2.0-v9.0.0"` | The spotfireConfig container image tag to use. |
 | spotfire-server.cliPod.logLevel | string | `""` | Set to TRACE to increase log level. Defaults to DEBUG if unset. |
 | spotfire-server.cliPod.nodeSelector | object | `{}` |  |
 | spotfire-server.cliPod.podAnnotations | object | `{}` | Podannotations for cliPod |
@@ -622,6 +625,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-server.cliPod.tolerations | list | `[]` |  |
 | spotfire-server.cliPod.topologySpreadConstraints | list | `[]` |  |
 | spotfire-server.configJob.affinity | object | `{}` |  |
+| spotfire-server.configJob.annotations | object | `{}` | Annotations for the config Job resource. |
 | spotfire-server.configJob.extraEnvVars | list | `[]` | Additional environment variables for the configuration job.  - name: NAME    value: value |
 | spotfire-server.configJob.extraEnvVarsCM | string | `""` |  |
 | spotfire-server.configJob.extraEnvVarsSecret | string | `""` |  |
@@ -632,7 +636,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-server.configJob.image.pullSecrets | list | `[]` |  |
 | spotfire-server.configJob.image.registry | string | `nil` | The image registry for spotfireConfig. Overrides `global.spotfire.image.registry` value. |
 | spotfire-server.configJob.image.repository | string | `"spotfire/spotfire-config"` | The spotfireConfig image repository. |
-| spotfire-server.configJob.image.tag | string | `"15.1.0-v8.0.1"` | The spotfireConfig container image tag to use. |
+| spotfire-server.configJob.image.tag | string | `"15.2.0-v9.0.0"` | The spotfireConfig container image tag to use. |
 | spotfire-server.configJob.logLevel | string | `""` | Set verbosity for debugging config-job execution. Empty (default): Standard output with DEBUG logging from the configuration tool. `DEBUG`: Shows raw bash script lines + DEBUG-level configuration tool logging. `TRACE`: Shows raw bash script lines + TRACE-level configuration tool logging. |
 | spotfire-server.configJob.nodeSelector | object | `{}` |  |
 | spotfire-server.configJob.podAnnotations | object | `{}` | Podannotations for configJob |
@@ -668,7 +672,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-server.configuration.deployment.defaultDeployment.image.pullSecrets | list | `[]` |  |
 | spotfire-server.configuration.deployment.defaultDeployment.image.registry | string | `nil` | The image registry for spotfire-deployment. Overrides `global.spotfire.image.registry` value. |
 | spotfire-server.configuration.deployment.defaultDeployment.image.repository | string | `"spotfire/spotfire-deployment"` | The spotfire-deployment image repository. |
-| spotfire-server.configuration.deployment.defaultDeployment.image.tag | string | `"15.1.0-HF-001-v8.0.1"` | The container image tag to use. |
+| spotfire-server.configuration.deployment.defaultDeployment.image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | spotfire-server.configuration.deployment.defaultDeployment.resources | object | `{}` | The resources setting for defaultDeployment. |
 | spotfire-server.configuration.deployment.enabled | bool | `true` | When enabled spotfire deployment areas will be created by the configuration job. See also `volumes.deployment`. |
 | spotfire-server.configuration.draining | object | `{"enabled":true,"minimumSeconds":90,"publishNotReadyAddresses":true,"timeoutSeconds":180}` | Configuration of the Spotfire Server container lifecycle PreStop hook. |
@@ -706,6 +710,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-server.database.create-db.variant | string | `""` | For connecting to MS SQL or Oracle on Amazon RDS, specify `rds`, for MS SQL on Azure, specify `azure`, otherwise omit the option. |
 | spotfire-server.database.upgrade | bool | `false` | Often new Spotfire server version requires an upgraded database. If true, the database will be upgrade to match the server version being deployed. |
 | spotfire-server.database.upgradeOptions | string | `""` | Additional arguments to pass to the Spotfire Server upgrade tool. See [Upgrading Spotfire](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/upgrading_spotfire.html) and [Running the Spotfire Server upgrade tool silently](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/running_the_spotfire_server_upgrade_tool_silently.html) for more information. |
+| spotfire-server.deploymentAnnotations | object | `{}` | Annotations to apply on the Deployment resource. |
 | spotfire-server.extraContainers | list | `[]` | Additional sidecar containers to add to the Spotfire server pod. More info: `kubectl explain deployment.spec.template.spec.containers` |
 | spotfire-server.extraEnvVars | list | `[]` | Additional environment variables that all spotfire-server pods use. |
 | spotfire-server.extraEnvVarsCM | string | `""` |  |
@@ -721,9 +726,9 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-server.fluentBitSidecar.securityContext | object | `{}` | The securityContext setting for fluent-bit sidecar container. Overrides any securityContext setting on the Pod level. More info: `kubectl explain pod.spec.securityContext` |
 | spotfire-server.haproxy.config | string | The chart creates a configuration automatically. | The haproxy configuration file template. For implementation details see templates/haproxy-config.tpl. |
 | spotfire-server.haproxy.enabled | bool | `true` |  |
-| spotfire-server.haproxy.image | object | `{"repository":"haproxytech/haproxy-alpine","tag":"3.2.26@sha256:f1ce627668cb2a195a55a5faa4689540edac89eaa69abb95ca843d522f2771a1"}` | overrides haproxy chart default values. See [HAProxy Helm Chart](https://github.com/haproxytech/helm-charts/tree/main/haproxy) |
+| spotfire-server.haproxy.image | object | `{"repository":"haproxytech/haproxy-alpine","tag":"3.4.7@sha256:cb9abc8213d860b5e5e335c92449f8602dc4ce113483d34d212c3bca47a90eef"}` | overrides haproxy chart default values. See [HAProxy Helm Chart](https://github.com/haproxytech/helm-charts/tree/main/haproxy) |
 | spotfire-server.haproxy.image.repository | string | `"haproxytech/haproxy-alpine"` | overrides the image repository. |
-| spotfire-server.haproxy.image.tag | string | `"3.2.26@sha256:f1ce627668cb2a195a55a5faa4689540edac89eaa69abb95ca843d522f2771a1"` | overrides the image tag whose default is the haproxy chart appVersion. Include @sha256:<digest> to pin the image. |
+| spotfire-server.haproxy.image.tag | string | `"3.4.7@sha256:cb9abc8213d860b5e5e335c92449f8602dc4ce113483d34d212c3bca47a90eef"` | overrides the image tag whose default is the haproxy chart appVersion. Include @sha256:<digest> to pin the image. |
 | spotfire-server.haproxy.includes | object | `{}` |  |
 | spotfire-server.haproxy.includesMountPath | string | `"/etc/haproxy/includes"` |  |
 | spotfire-server.haproxy.kind | string | `"Deployment"` |  |
@@ -771,7 +776,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-server.image.pullSecrets | list | `[]` | spotfire-deployment image pull secrets. |
 | spotfire-server.image.registry | string | `nil` | The image registry for spotfire-server. Overrides `global.spotfire.image.registry` value. |
 | spotfire-server.image.repository | string | `"spotfire/spotfire-server"` | The spotfire-server image repository. |
-| spotfire-server.image.tag | string | `"15.1.0-v8.0.1"` | The container image tag to use. |
+| spotfire-server.image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | spotfire-server.ingress.annotations | object | `{}` | Annotations for the ingress object. See documentation for your ingress controller for valid annotations. |
 | spotfire-server.ingress.enabled | bool | `false` | Enables configuration of ingress to expose Spotfire Server. Requires ingress support in the Kubernetes cluster. |
 | spotfire-server.ingress.hosts[0].host | string | `"spotfire.local"` |  |
@@ -837,7 +842,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-server.podDeletionCost.image.pullSecrets | list | `[]` | Image pull secrets for the podDeletionCost. |
 | spotfire-server.podDeletionCost.image.registry | string | `nil` | Image registry for the podDeletionCost. |
 | spotfire-server.podDeletionCost.image.repository | string | `"spotfire/spotfire-config"` | Image repository for the podDeletionCost. |
-| spotfire-server.podDeletionCost.image.tag | string | `"15.1.0-v8.0.1"` | Image tag for the podDeletionCost. |
+| spotfire-server.podDeletionCost.image.tag | string | `"15.2.0-v9.0.0"` | Image tag for the podDeletionCost. |
 | spotfire-server.podDeletionCost.minAbsDelta | string | `"5"` | Minimum numeric change to trigger a patch. |
 | spotfire-server.podDeletionCost.nodeSelector | object | `{}` | Node selector for the podDeletionCost. |
 | spotfire-server.podDeletionCost.podAnnotations | object | `{}` | Pod annotations for the podDeletionCost deployment. |
@@ -890,6 +895,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-terrservice.acceptEUA | bool | `nil` | Accept the [Cloud Software Group, Inc. End User Agreement](https://www.cloud.com/legal/terms) by setting the value to `true`. |
 | spotfire-terrservice.affinity | object | `{}` |  |
 | spotfire-terrservice.configuration | object | `{}` | Add [Custom configuration properties](https://docs.tibco.com/pub/terrsrv/latest/doc/html/TIB_terrsrv_install/_shared/install/topics/custom_configuration_properties.html). Keys under configuration should be named the same as the configuration property, for example 'engine.execution.timeout'. |
+| spotfire-terrservice.deploymentAnnotations | object | `{}` | Annotations to apply on the Deployment resource. |
 | spotfire-terrservice.extraContainers | list | `[]` | Additional sidecar containers to add to the service pod. |
 | spotfire-terrservice.extraEnvVars | list | `[]` | Additional environment variables. |
 | spotfire-terrservice.extraEnvVarsCM | string | `""` | The name of the ConfigMap containing additional environment variables. |
@@ -908,7 +914,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-terrservice.image.pullSecrets | list | `[]` | Image pull secrets. |
 | spotfire-terrservice.image.registry | string | `nil` | The image registry for spotfire-server. Overrides global.spotfire.image.registry value. |
 | spotfire-terrservice.image.repository | string | `"spotfire/spotfire-terrservice"` | The spotfire-server image repository. |
-| spotfire-terrservice.image.tag | string | `"15.1.0-v8.0.1"` | The container image tag to use. |
+| spotfire-terrservice.image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | spotfire-terrservice.kedaAutoscaling | object | `{"advanced":{},"cooldownPeriod":300,"enabled":false,"fallback":{},"maxReplicas":4,"minReplicas":1,"pollingInterval":30,"spotfireConfig":{"prometheusServerAddress":"http://prometheus-server.monitor.svc.cluster.local"},"threshold":null,"triggers":[]}` | KEDA autoscaling configuration. See https://keda.sh/docs/latest/concepts/scaling-deployments for more details. |
 | spotfire-terrservice.kedaAutoscaling.cooldownPeriod | int | `300` | The period to wait after the last trigger reported active before scaling the resource back to 0. |
 | spotfire-terrservice.kedaAutoscaling.maxReplicas | int | `4` | This setting is passed to the HPA definition that KEDA creates for a given resource and holds the maximum number of replicas of the target resource. |
@@ -939,7 +945,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-terrservice.podDeletionCost.image.pullSecrets | list | `[]` | Image pull secrets for the podDeletionCost. |
 | spotfire-terrservice.podDeletionCost.image.registry | string | `nil` | Image registry for the podDeletionCost. |
 | spotfire-terrservice.podDeletionCost.image.repository | string | `"spotfire/spotfire-config"` | Image repository for the podDeletionCost. |
-| spotfire-terrservice.podDeletionCost.image.tag | string | `"15.1.0-v8.0.1"` | Image tag for the podDeletionCost. |
+| spotfire-terrservice.podDeletionCost.image.tag | string | `"15.2.0-v9.0.0"` | Image tag for the podDeletionCost. |
 | spotfire-terrservice.podDeletionCost.minAbsDelta | string | `"1"` | Minimum numeric change to trigger a patch. |
 | spotfire-terrservice.podDeletionCost.nodeSelector | object | `{}` | Node selector for the podDeletionCost. |
 | spotfire-terrservice.podDeletionCost.podAnnotations | object | `{}` | Pod annotations for the podDeletionCost deployment. |
@@ -990,6 +996,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-webplayer.config."Spotfire.Dxp.Worker.Core.config" | string | `""` | A custom [Spotfire.Dxp.Worker.Core.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.core.config_file.html). |
 | spotfire-webplayer.config."Spotfire.Dxp.Worker.Host.dll.config" | string | `""` | A custom Spotfire.Dxp.Worker.Host.dll.config. See [Spotfire.Dxp.Worker.Host.exe.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.host.exe.config_file.html). |
 | spotfire-webplayer.config."Spotfire.Dxp.Worker.Web.config" | string | `""` | A custom [Spotfire.Dxp.Worker.Web.config](https://docs.tibco.com/pub/spotfire_server/latest/doc/html/TIB_sfire_server_tsas_admin_help/server/topics/spotfire.dxp.worker.web.config_file.html). |
+| spotfire-webplayer.deploymentAnnotations | object | `{}` | Annotations to apply on the Deployment resource. |
 | spotfire-webplayer.extraContainers | list | `[]` | Additional sidecar containers to add to the service pod. |
 | spotfire-webplayer.extraEnvVars | list | `[]` | Additional environment variables. |
 | spotfire-webplayer.extraEnvVarsCM | string | `""` | The name of the ConfigMap containing additional environment variables. |
@@ -1008,7 +1015,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-webplayer.image.pullSecrets | list | `[]` | Image pull secrets. |
 | spotfire-webplayer.image.registry | string | `nil` | The image registry for spotfire-server. Overrides global.spotfire.image.registry value. |
 | spotfire-webplayer.image.repository | string | `"spotfire/spotfire-webplayer"` | The spotfire-server image repository. |
-| spotfire-webplayer.image.tag | string | `"15.1.0-HF-001-v8.0.1"` | The container image tag to use. |
+| spotfire-webplayer.image.tag | string | `"15.2.0-v9.0.0"` | The container image tag to use. |
 | spotfire-webplayer.kedaAutoscaling | object | Default values for KEDA autoscaling, see values.yaml. | KEDA autoscaling configuration. See https://keda.sh/docs/latest/concepts/scaling-deployments for more details. |
 | spotfire-webplayer.kedaAutoscaling.cooldownPeriod | int | `300` | The period to wait after the last trigger reported active before scaling the resource back to 0. |
 | spotfire-webplayer.kedaAutoscaling.maxReplicas | int | `4` | This setting is passed to the HPA definition that KEDA creates for a given resource and holds the maximum number of replicas of the target resource. |
@@ -1040,7 +1047,7 @@ For detailed usage instructions, see the README.md files of the individual compo
 | spotfire-webplayer.podDeletionCost.image.pullSecrets | list | `[]` | Image pull secrets for the podDeletionCost. |
 | spotfire-webplayer.podDeletionCost.image.registry | string | `nil` | Image registry for the podDeletionCost. |
 | spotfire-webplayer.podDeletionCost.image.repository | string | `"spotfire/spotfire-config"` | Image repository for the podDeletionCost. |
-| spotfire-webplayer.podDeletionCost.image.tag | string | `"15.1.0-v8.0.1"` | Image tag for the podDeletionCost. |
+| spotfire-webplayer.podDeletionCost.image.tag | string | `"15.2.0-v9.0.0"` | Image tag for the podDeletionCost. |
 | spotfire-webplayer.podDeletionCost.minAbsDelta | string | `"5"` | Minimum numeric change to trigger a patch. |
 | spotfire-webplayer.podDeletionCost.nodeSelector | object | `{}` | Node selector for the podDeletionCost. |
 | spotfire-webplayer.podDeletionCost.podAnnotations | object | `{}` | Pod annotations for the podDeletionCost deployment. |

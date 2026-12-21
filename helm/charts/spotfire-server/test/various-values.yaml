@@ -172,9 +172,12 @@ configJob:
     registry: ""
     repository: spotfire/spotfire-config
     tag: 12.1.0-1.2.0
+  annotations:
+    test-config-job-annotation: job-metadata
   podAnnotations:
     firstpodannotation: "1"
     secondpodannotation: "2"
+    test-config-job-pod-annotation: pod-template-metadata
   ttlSecondsAfterFinished: "3600"
   resources:
     requests:
@@ -346,6 +349,8 @@ log-forwarder:
 logging:
   logForwarderAddress: log.forwarder.address
   logLevel: debug
+deploymentAnnotations:
+  argocd.argoproj.io/sync-wave: "1"
 podAnnotations:
   prometheus.io/path: /spotfire/metrics
   prometheus.io/port: "9080"

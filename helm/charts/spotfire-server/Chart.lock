@@ -4,9 +4,9 @@ dependencies:
   version: 0.58.3
 - name: haproxy
   repository: https://haproxytech.github.io/helm-charts
-  version: 1.27.0
+  version: 1.30.2
 - name: spotfire-common
   repository: file://../spotfire-common
-  version: 6.0.1
-digest: sha256:e2e387519b927edd586f49d5ac644858dc990d239e6cb3f978295a59b5cd2448
-generated: "2026-11-02T10:36:13.340549541Z"
+  version: 7.0.0
+digest: sha256:e20ace0dee55b72cf3359bea4d1991f34344e7f94aeecbf867c54dc3e397d93f
+generated: "2026-10-14T11:37:03.358490956Z"

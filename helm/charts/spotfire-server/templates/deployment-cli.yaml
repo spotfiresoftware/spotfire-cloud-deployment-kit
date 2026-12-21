@@ -126,6 +126,9 @@ spec:
             {{- $_ := set $existingVolumes $claimName true }}
           {{- end }}
         {{- end }}
+        {{- with .Values.cliPod.extraVolumes }}
+          {{- toYaml . | nindent 8 }}
+        {{- end }}
       {{- with .Values.cliPod.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

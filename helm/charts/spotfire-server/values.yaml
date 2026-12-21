@@ -25,7 +25,7 @@ image:
   # -- The spotfire-server image repository.
   repository: spotfire/spotfire-server
   # -- The container image tag to use.
-  tag: "15.1.0-v8.0.1"
+  tag: "15.2.0-v9.0.0"
   # -- The spotfire-server image pull policy. Overrides `global.spotfire.image.pullPolicy`.
   pullPolicy:
   ## Optionally specify an array of imagePullSecrets.
@@ -96,6 +96,9 @@ serviceAccount:
   # Service account name. If not set and create is true, a name is generated.
   # If set, it will be evaluated as a template.
   name: ""
+
+# -- Annotations to apply on the Deployment resource.
+deploymentAnnotations: {}
 
 podAnnotations:
   prometheus.io/path: /spotfire/metrics
@@ -207,7 +210,7 @@ podDeletionCost:
     # -- Image repository for the podDeletionCost.
     repository: spotfire/spotfire-config
     # -- Image tag for the podDeletionCost.
-    tag: "15.1.0-v8.0.1"
+    tag: "15.2.0-v9.0.0"
     # -- Image pull policy for the podDeletionCost.
     pullPolicy: IfNotPresent
     # -- Image pull secrets for the podDeletionCost.
@@ -298,10 +301,10 @@ cliPod:
   extraEnvVarsCM: ""
   # The name of the Secret containing extra environment variables all spotfire-server pods use.
   extraEnvVarsSecret: ""
-  # -- Extra volumeMounts for the configJob Job.
+  # -- Extra volumeMounts for the cli pod.
   # More info: `kubectl explain deployment.spec.template.spec.containers.volumeMounts`
   extraVolumeMounts: []
-  # -- Extra volumes for the configJob Job.
+  # -- Extra volumes for the cli pod.
   # More info: `kubectl explain deployment.spec.template.spec.volumes`
   extraVolumes: []
   # -- Additional init containers to add to cli pod.
@@ -325,7 +328,7 @@ cliPod:
     # -- The spotfireConfig image repository.
     repository: spotfire/spotfire-config
     # -- The spotfireConfig container image tag to use.
-    tag: "15.1.0-v8.0.1"
+    tag: "15.2.0-v9.0.0"
     # -- The spotfireConfig image pull policy. Overrides global.spotfire.image.pullPolicy.
     pullPolicy:
     #  -- The spotfireConfig image pull secrets.
@@ -379,6 +382,8 @@ configJob:
   # -- The podSecurityContext setting for configJob.
   # More info: `kubectl explain job.spec.template.spec.securityContext`
   podSecurityContext: {}
+  # -- Annotations for the config Job resource.
+  annotations: {}
   # -- Podannotations for configJob
   podAnnotations: {}
   nodeSelector: {}
@@ -390,7 +395,7 @@ configJob:
     # -- The spotfireConfig image repository.
     repository: spotfire/spotfire-config
     # -- The spotfireConfig container image tag to use.
-    tag: "15.1.0-v8.0.1"
+    tag: "15.2.0-v9.0.0"
     # -- The spotfireConfig image pull policy. Overrides `global.spotfire.image.pullPolicy` value.
     pullPolicy:
     #  -- The spotfireConfig image pull secrets.
@@ -686,7 +691,7 @@ configuration:
         # -- The spotfire-deployment image repository.
         repository: spotfire/spotfire-deployment
         # -- The container image tag to use.
-        tag: "15.1.0-HF-001-v8.0.1"
+        tag: "15.2.0-v9.0.0"
         # -- The spotfire-deployment image pull policy. Overrides `global.spotfire.image.pullPolicy`.
         pullPolicy:
         ## Optionally specify an array of imagePullSecrets.
@@ -824,7 +829,7 @@ haproxy:
     # -- overrides the image repository.
     repository: haproxytech/haproxy-alpine
     # -- overrides the image tag whose default is the haproxy chart appVersion. Include @sha256:<digest> to pin the image.
-    tag: "3.2.26@sha256:f1ce627668cb2a195a55a5faa4689540edac89eaa69abb95ca843d522f2771a1"
+    tag: "3.4.7@sha256:cb9abc8213d860b5e5e335c92449f8602dc4ce113483d34d212c3bca47a90eef"
 
   # -- Spotfire specific configuration related to haproxy.
   # @default -- Caching of static resource and debug response headers enabled.
