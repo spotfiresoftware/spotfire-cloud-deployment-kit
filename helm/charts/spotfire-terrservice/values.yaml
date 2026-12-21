@@ -27,7 +27,7 @@ image:
   # -- The spotfire-server image repository.
   repository: spotfire/spotfire-terrservice
   # -- The container image tag to use.
-  tag: "14.6.4-v4.4.1"
+  tag: "14.6.5-v4.5.0"
   # -- The spotfire-server image pull policy. Overrides global.spotfire.image.pullPolicy.
   pullPolicy:
   # -- Image pull secrets.

@@ -7,6 +7,6 @@ dependencies:
   version: 1.27.0
 - name: spotfire-common
   repository: file://../spotfire-common
-  version: 2.4.1
-digest: sha256:a0ba2c60f3f9a531946e0929eeb06eff0ace4d7e74238246cfaac67a1af22639
-generated: "2026-11-02T10:48:19.890506093Z"
+  version: 2.5.0
+digest: sha256:d979181bdbae98253fefe1001bbb6f002d1e070cfffecba80716c47e6bc1b2a5
+generated: "2026-11-03T09:56:07.786035217+01:00"

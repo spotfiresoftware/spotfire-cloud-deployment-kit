@@ -25,7 +25,7 @@ image:
   # -- The spotfire-server image repository.
   repository: spotfire/spotfire-server
   # -- The container image tag to use.
-  tag: "14.6.4-v4.4.1"
+  tag: "14.6.5-v4.5.0"
   # -- The spotfire-server image pull policy. Overrides `global.spotfire.image.pullPolicy`.
   pullPolicy:
   ## Optionally specify an array of imagePullSecrets.
@@ -246,10 +246,10 @@ cliPod:
   extraEnvVarsCM: ""
   # The name of the Secret containing extra environment variables all spotfire-server pods use.
   extraEnvVarsSecret: ""
-  # -- Extra volumeMounts for the configJob Job.
+  # -- Extra volumeMounts for the cli pod.
   # More info: `kubectl explain deployment.spec.template.spec.containers.volumeMounts`
   extraVolumeMounts: []
-  # -- Extra volumes for the configJob Job.
+  # -- Extra volumes for the cli pod.
   # More info: `kubectl explain deployment.spec.template.spec.volumes`
   extraVolumes: []
   # -- Additional init containers to add to cli pod.
@@ -272,7 +272,7 @@ cliPod:
     # -- The spotfireConfig image repository.
     repository: spotfire/spotfire-config
     # -- The spotfireConfig container image tag to use.
-    tag: "14.6.4-v4.4.1"
+    tag: "14.6.5-v4.5.0"
     # -- The spotfireConfig image pull policy. Overrides global.spotfire.image.pullPolicy.
     pullPolicy:
     #  -- The spotfireConfig image pull secrets.
@@ -334,7 +334,7 @@ configJob:
     # -- The spotfireConfig image repository.
     repository: spotfire/spotfire-config
     # -- The spotfireConfig container image tag to use.
-    tag: "14.6.4-v4.4.1"
+    tag: "14.6.5-v4.5.0"
     # -- The spotfireConfig image pull policy. Overrides `global.spotfire.image.pullPolicy` value.
     pullPolicy:
     #  -- The spotfireConfig image pull secrets.
@@ -630,7 +630,7 @@ configuration:
         # -- The spotfire-deployment image repository.
         repository: spotfire/spotfire-deployment
         # -- The container image tag to use.
-        tag: "14.6.4-HF-019-v4.4.1"
+        tag: "14.6.5-v4.5.0"
         # -- The spotfire-deployment image pull policy. Overrides `global.spotfire.image.pullPolicy`.
         pullPolicy:
         ## Optionally specify an array of imagePullSecrets.

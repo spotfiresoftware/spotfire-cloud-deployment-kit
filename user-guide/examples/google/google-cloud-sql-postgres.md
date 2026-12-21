@@ -31,8 +31,7 @@ First, create a relational database instance in the Google account, choosing a n
 
 For more information, see [Cloud SQL PostgreSQL - Create instances](https://cloud.google.com/sql/docs/postgres/create-instance) and [Connect to Cloud SQL for PostgreSQL from Google Kubernetes Engine](https://cloud.google.com/sql/docs/postgres/connect-instance-kubernetes#expandable-2).
 
-**Note:** To migrate an existing PostgreSQL database to Google SQL, see [Database Migration Service](https://cloud.google.com/database-migration?hl=en) and
-[Migrate a database to Cloud SQL for PostgreSQL by using Database Migration Service](https://cloud.google.com/database-migration/docs/postgres/quickstart).
+**Note:** To migrate an existing PostgreSQL database to Google SQL, see [Database Migration Service for PostgreSQL](https://docs.cloud.google.com/database-migration/docs/postgres/scenario-overview).
 
 **Note:** Here, we create a Google SQL database instance with only a private IP address. This requires configuring private services access to enable connections from other Google Cloud services, such as GKE.
 
